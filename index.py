@@ -6,6 +6,14 @@ from pydantic import BaseModel
 from langchain_tavily import TavilySearch
 from langchain.messages import SystemMessage,HumanMessage
 from langchain.agents import create_agent
+from dotenv import load_dotenv
+import os
+
+load_dotenv() 
+
+api_key_gemi = os.getenv("API_KEY")
+
+
 class Item(BaseModel):
     question:str
     
@@ -27,7 +35,7 @@ def root():
 def abc(item : Item):
     model = ChatGoogleGenerativeAI(
     model="gemini-2.5-flash",
-    api_key="AIzaSyCcu62217fvTuWF1PwAgTy3hZETzLSGKG4",
+    api_key=api_key_gemi,
      )
     tavily_search=TavilySearch(
     tavily_api_key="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",
